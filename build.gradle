@@ -645,6 +645,7 @@ winInstallerVariants.each { variant ->
 
             exec {
                 commandLine 'docker', 'run', '--rm',
+                            '--security-opt', 'seccomp=unconfined',
                             '-v', "${winDistDir.absolutePath}:/work",
                             'amake/innosetup',
                             "/DOutputBaseFilename=${baseFileName}",
