@@ -350,16 +350,22 @@ tasks.register('verifyVendoredParity') {
 // com.mirth.tools.header.HeaderTask), so it was not ported.
 
 //INSTALLERS
+//Prepares server/setup for distribution. 
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(':prepareServerBundle') && !rootProject.disableSigning) {
+        rootProject.disableSigning = true
+    }
+}
+
 tasks.register('prepareServerBundle') {
-    dependsOn ':server:stageSetup',
-              ':server:serverJar',
-              ':server:launcherJar',
-              ':server:cryptoJar',
-              ':server:clientCoreJar',
-              ':server:userutilSourcesJar',
-              ':server:dbconfJar'
+    dependsOn ':donkey:assemble',
+              ':command:assemble',
+              ':server:createSetup',
+              copyFinalArtifactsBack,
+              'verifyVendoredParity'
     description = 'Compile JARs from server and prepares directory server/setup.'
 }
+
 // tar.gz package 
 tasks.register('distPackage', Exec) {
     group = 'distribution'
