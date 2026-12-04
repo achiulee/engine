@@ -9,6 +9,7 @@ on:
   pull_request:
     branches:
       - feat/jpackage-installers
+  workflow_dispatch:
 
 permissions:
   contents: write
